@@ -33,9 +33,11 @@ This repository uses a structured directory layout for managing resume versions 
 
 ### Project Layout
 - [_base/](_base/) — Baseline LaTeX CVs in Portuguese ([Patrick_Serrano_CV_2026.tex](_base/Patrick_Serrano_CV_2026.tex)) and English ([Patrick_Serrano_CV_EN_2026.tex](_base/Patrick_Serrano_CV_EN_2026.tex)).
-- [in-progress/](in-progress/) — Active applications and interview preparation materials (e.g. Arco Educação, Stone, Buzzlabs).
-- [todo/](todo/) — Drafts, JD analyses, and target CV files for potential/upcoming candidacies (e.g. Brasil Paralelo, OLX, Globo).
-- [archived/](archived/) — Older, unmaintained resume versions.
+- [in-progress/](in-progress/) — Active applications and interview preparation materials (e.g. Arco Educação, Stone, Buzzlabs, Onfly).
+- [todo/](todo/) — Drafts, JD analyses, and target CV files for potential/upcoming candidacies (e.g. Brasil Paralelo, EY).
+- [archived/](archived/) — Older, unmaintained resume versions, plus closed/expired applications under [archived/candidaturas/](archived/candidaturas/).
+
+See [CANDIDATURAS.md](CANDIDATURAS.md) for the consolidated status of every application.
 
 ### Source of Truth
 - [resume.yaml](resume.yaml) is the single source of truth for the web version ([index.html](index.html)) and [README.md](README.md).
