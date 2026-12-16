@@ -1,0 +1,110 @@
+\documentclass[10pt,a4paper,sans]{moderncv}
+
+\moderncvstyle{classic}
+\moderncvcolor{blue}
+
+\usepackage[scale=0.82]{geometry}
+\setlength{\hintscolumnwidth}{1.8cm}
+\usepackage{setspace}
+\setstretch{0.78}
+
+\name{Patrick Serrano}{}
+\title{Applied AI Engineer · Senior Software Engineer}
+\email{patrickcmserrano@gmail.com}
+\social[linkedin]{patrickcmserrano}
+\social[github]{patrickcmserrano}
+
+\begin{document}
+\makecvtitle
+
+\section{Summary}
+Senior Software Engineer and Applied AI Systems Architect with 7+ years of experience engineering high-throughput financial platforms, payment orchestration engines, and production-grade AI infrastructure. Background in Physics at UFF, focusing on systems rigor, boundary conditions, and invariant-driven design. Recently focused on generative and agentic AI systems: multi-provider LLM routing and on-demand GPU serving (Go, Python, Slurm, vLLM), deterministic agent pipelines validated by 3,100+ assertions, grounded multi-tenant RAG with strict tenant isolation (LGPD/privacy by design), and hyper-local SMB digital presence intelligence pipelines. Proven track record of operating in mission-critical environments where data integrity, reliability, and automated evaluations are non-negotiable.
+
+\section{Technical Skills}
+\cvitem{AI / LLM Systems}{Agentic pipelines (observe/plan/act/verify), multi-provider LLM routing, fallback \& circuit breaking, on-demand GPU serving (vLLM/Slurm, tensor-parallelism), hybrid RAG (dense + BM25 + RRF), context management, cross-encoder rerank, guardrails \& evaluation frameworks, Claude API, OpenAI API, Ollama}
+\cvitem{Languages}{Python (FastAPI, libpython, async, typed), Go (Chi, IPC), Clojure, TypeScript, ClojureScript, SQL}
+\cvitem{Vector \& Data Stores}{Qdrant, ChromaDB/TurboVec, PostgreSQL, Datomic, Redis, Datahike, XTDB}
+\cvitem{Architecture \& Backend}{Distributed Systems, Microservices, Event-Driven Architecture (EDA), REST APIs, CQRS, ETL Data Pipelines, Polylith}
+\cvitem{Domain Expertise}{Fintech \& Banking Integrations (25+ payment gateways, anti-fraud engines), Financial Traceability, Hyper-Local SMB Analytics, Quantitative Trading Systems}
+\cvitem{Infra, Cloud \& DevOps}{AWS (ECS, Lambda, SQS), Docker, FreeBSD (VNET jails, ZFS, pf), Terraform/OpenTofu, Ansible, WireGuard, CI/CD (GitHub Actions), Prometheus, OpenTelemetry}
+
+\section{Professional Experience}
+
+\cventry{Jul 2026 -- Present}{Corporate AI Platform \& Agent Infrastructure (NeoTek / AI Factory)}{Technical Partnership $\cdot$ Innovation Sector Client}{}{}{%
+Agent-assisted engineering infrastructure and corporate AI platform built in technical partnership with NeoTek MaaS Industries: a closed-loop system joining context indexing, model routing, and execution in isolated, auditable workspaces. Sustains in production a corporate LLM chat portal (RAG, SSO, per-user isolation) for an innovation-sector enterprise.
+\begin{itemize}
+    \item \textbf{Multi-provider inference router (Go):} Architected a zero-overhead OpenAI-compatible inference router with declarative routing policies, SLA fallback chains, adaptive backoff retry, and per-provider circuit breaking across local GPU fleets and serverless APIs;
+    \item \textbf{On-demand LLM serving on GPU (Slurm + vLLM):} Designed model serving catalog that activates models only upon real request; two-node tensor-parallel serving on DGX Spark with fixed placement to eliminate eviction thrash and optimize Time-To-First-Token (TTFT);
+    \item \textbf{Observe/plan/act/verify agent pipeline (Clojure/Python):} Built multi-role autonomous agent orchestrator (planner $\to$ implementer $\to$ tests $\to$ reviewer $\to$ gate) with strict workspace boundaries, supported by an exhaustive test suite of \textbf{815 tests / 3,104 assertions};
+    \item \textbf{Security, compliance \& auditability:} Implemented immutable audit trails (SHA-256 chained hash, integrity-verification endpoint), fail-closed stop chain, network egress allowlists, and automated PII redaction (Presidio + OpenMed);
+    \item \textbf{Context indexing \& cost telemetry:} Engineered \textbf{context-graph-engine} in Go to precompute task-scoped repository context graphs for coding agents; implemented GPU power and Slurm compute cost telemetry via Prometheus.
+\end{itemize}
+Technologies: Python, Go, Clojure, Slurm, vLLM, Open WebUI, Qdrant, Keycloak/OIDC, Prometheus, Docker, FreeBSD, WireGuard, Terraform
+}
+
+\cventry{Jun 2026 -- Present}{Multi-Tenant AI Agent Engine \& SMB Intelligence (Rohana / Daelaam)}{Independent Project $\cdot$ Technical Lead}{}{}{%
+Conversational AI engine for multi-tenant agents (WhatsApp and Telegram), with RAG grounded exclusively on tenant documents, schedule guardrails, and LGPD-by-design physical isolation. Includes automated data ingestion and hyper-local SMB intelligence pipelines.
+\begin{itemize}
+    \item \textbf{Hyper-local SMB intelligence pipeline (OSM Lead Probe):} Built an OpenStreetMap automated data scraper and scoring pipeline calculating a 5-signal digital presence metric across 88 SMB leads in Niterói, generating actionable prospect intelligence at zero API cost;
+    \item \textbf{Deterministic resolver-graph orchestration:} Implemented capability-based resolution (tenant $\to$ intent $\to$ guardrails $\to$ RAG $\to$ LLM $\to$ verified answer) over an in-memory high-throughput message bus (Aeron IPC / Datahike);
+    \item \textbf{Physical multi-tenant vector isolation:} Dedicated vector index per tenant (TurboVec in-process via Python/FastAPI and Qdrant) with tenant IDs stamped by the datastore and validated fail-closed on every retrieval to eliminate cross-tenant data leakage;
+    \item \textbf{Fail-closed privacy \& grounding verification:} Integrated Presidio pt-BR NLP anonymizer scrubbing prompts pre-inference; responses require verified source citation matching before emission to eliminate hallucinations.
+\end{itemize}
+Technologies: Python (FastAPI, libpython-clj), Clojure, Pathom 3, Qdrant, TurboVec, Presidio, Aeron IPC, Datahike, Claude API, Ollama
+}
+
+\cventry{2025 -- 2026}{Algorithmic Trading Platform \& Execution Engine (Ark)}{Lead Architect \& Developer}{}{}{%
+Proprietary event-driven quantitative trading and market analytics platform spanning live order execution, research, and microstructure data processing under strict latency and risk constraints.
+\begin{itemize}
+    \item \textbf{Risk engine as code (``constitution''):} Formulated hard stops in pure BigDecimal for drawdown, leverage, position size, and data staleness, verified with generative tests; bitemporal transaction logging in XTDB for point-in-time auditability without lookahead bias;
+    \item \textbf{Clojure $\rightarrow$ Go high-throughput migration:} Re-engineered the streaming and collection layer to a standalone Go binary over NATS JetStream, eliminating JVM footprint and running 24/7 WebSocket feeds from multiple exchanges;
+    \item \textbf{Operational RiskGuard \& execution:} Built REST order adapter (place/close, SL/TP, leverage) behind a multi-stage RiskGuard with automated reconciliation and instant kill-switch;
+    \item \textbf{Cockpit terminal:} Developed native desktop trading terminal in Go + Wails v2 + Svelte 5 over $\sim$1\,$\mu$s local IPC, cutting memory usage by 70\% while streaming real-time market aggression and order books.
+\end{itemize}
+Technologies: Go, Clojure, Polylith, XTDB, NATS JetStream, Redis Streams, Wails v2, Svelte 5, Prometheus, Docker
+}
+
+\cventry{2022 -- Jul 2025}{Multi-Acquirer Payment Orchestration Platform (Octopus Pay)}{Senior Software Engineer $\cdot$ Consulting}{}{}{%
+High-availability financial orchestration platform managing 25+ live integrations for e-commerce and payment gateways, processing millions of transactions per month with 99.99\% uptime.
+\begin{itemize}
+    \item \textbf{Financial gateway adapters:} Architected and maintained 25+ canonical adapters for major payment gateways (Adyen, Cielo, eRede, Pagar.me, Mercado Pago, Getnet) and anti-fraud engines (ClearSale, Konduto);
+    \item \textbf{High-throughput ETL processing (Summon):} Built resilient financial event ETL pipeline with strict idempotency, at-least-once delivery guarantees, and automated circuit breaking;
+    \item \textbf{Transactional-analytical architecture:} Implemented immutable financial event store in Datomic and EQL/Pathom, enabling real-time computation and derivation of complex transactional attributes;
+    \item \textbf{Engineering quality \& automated testing:} Authored comprehensive unit, integration, and contract test suites, establishing rigorous bug-prevention discipline across the engineering team;
+    \item \textbf{Cloud infrastructure \& IaC:} Managed cloud services on AWS via Pulumi and automated CI/CD deployment pipelines.
+\end{itemize}
+Technologies: Clojure, ClojureScript, Datomic, Pathom 3, PostgreSQL, Clara Rules, AWS (ECS, Lambda, SQS), Pulumi, CI/CD
+}
+
+\cventry{2020 -- 2022}{B2B Marketplace Platform (Zougue MPMS)}{Backend Engineer $\cdot$ Consulting}{}{}{%
+Enterprise marketplace management and catalog platform integrated with major e-commerce ecosystems (VTEX).
+\begin{itemize}
+    \item Developed high-throughput VTEX integration endpoints for catalog, SKU, pricing, dynamic inventory, and order fulfillment;
+    \item Designed multi-tenant Datomic schemas and resolver graphs for multi-seller marketplace queries with real-time computed margins and rule-based commission routing (Clara Rules);
+    \item Built white-label administration portal with magic-link authentication and embedded Metabase analytics.
+\end{itemize}
+Technologies: Clojure, ClojureScript, Datomic, Pathom 3, Clara Rules, VTEX, Metabase, PostgreSQL
+}
+
+\cventry{2018 -- 2019}{Early Engineering Projects (Real Estate Platform · Payment Gateway)}{Software Developer}{}{}{%
+\begin{itemize}
+    \item Full-stack mobile (React Native) and web application development for decentralized property listing;
+    \item Frontend development and financial integration for an early-stage payment gateway startup.
+\end{itemize}
+Technologies: ClojureScript, React Native, REST APIs, PostgreSQL
+}
+
+\section{Education}
+\cventry{2024 -- Present}{Bachelor's in Software Engineering}{Descomplica Faculdade Digital}{}{}{}
+\cventry{2015 -- 2018}{Bachelor's in Physics (incomplete)}{Universidade Federal Fluminense (UFF)}{}{}{}
+
+\section{Certifications \& Specialized Training}
+\cvitem{Full Cycle 3.0}{OAuth 2.0, OpenID Connect, Keycloak, Apache Kafka, Event-Driven Architecture, Microservices, Hexagonal Architecture, DDD, Kubernetes, Terraform, Prometheus, Observability}
+
+\section{Languages}
+\cvitemwithcomment{English}{Advanced --- Full Professional Fluency (written \& spoken)}{}
+\cvitemwithcomment{Portuguese}{Native / Bilingual}{}
+\cvitemwithcomment{German}{Basic}{}
+\cvitemwithcomment{Spanish}{Basic}{}
+
+\end{document}

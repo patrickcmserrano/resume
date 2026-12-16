@@ -1,0 +1,91 @@
+\documentclass[10pt,a4paper,sans]{moderncv}
+
+\moderncvstyle{classic}
+\moderncvcolor{blue}
+
+\usepackage[scale=0.84]{geometry}
+\setlength{\hintscolumnwidth}{1.8cm}
+\usepackage{setspace}
+\setstretch{0.8}
+
+\name{Patrick Serrano}{}
+\title{Senior Software Engineer (AI Agents $\cdot$ Backend $\cdot$ LLM Infrastructure)}
+\email{patrickcmserrano@gmail.com}
+\social[linkedin]{patrickcmserrano}
+\social[github]{patrickcmserrano}
+
+\begin{document}
+\makecvtitle
+
+\section{Summary}
+Software engineer since 2018. Seven years at a software house building Clojure/ClojureScript systems, most of it on a payment engine with adapters for external gateway, anti-fraud and e-commerce providers. From Jul to Nov 2026, in a two-person team, I worked on private AI infrastructure that ran in production for a corporate client (CTNI): the permission-scoped RAG backend and GPU model serving under Slurm, plus the production incidents that came with them. I have used Claude Code every day since 2025 (starting with my trading platform, Ark); since mid-2026 I build the agentic pipelines, loops and harness around it, now run headless through my own orchestration pipeline: each task gets an isolated git worktree, tests are written and locked before implementation, linters and the test suite act as fail-closed gates, and a human approves every merge. Until a test, a type check or a linter backs it, I treat AI-generated code as untrusted. I write architecture decisions down as ADRs and debug production issues from logs and evidence, not guesses.
+
+\section{Skills}
+\cvitem{AI agents}{Claude Code (daily; interactive and headless \texttt{claude -p}), multi-agent orchestration, git-worktree isolation, test-first with locked tests, fail-closed gates, human approval before merge, OTLP cost telemetry}
+\cvitem{Verification}{clojure.test, test.check (generative), Go testing, E2E against real servers, clj-kondo, go vet, Svelte/TS type-check, Gitleaks, GitHub Actions CI}
+\cvitem{LLM infra}{OpenAI-compatible routing (fallback chains, retry with backoff+jitter, circuit breaker), vLLM under Slurm, RAG, Presidio PII scrubbing, Keycloak/OIDC SSO, Claude API (task routing through my gateway and orchestrator)}
+\cvitem{Languages}{Clojure, ClojureScript, Go, TypeScript (Svelte front ends), SQL, Python (scripting)}
+\cvitem{Backend / data}{Pathom 3 (EQL), Datomic (Datalog), Reitit, Pedestal, Malli, PostgreSQL, Qdrant, XTDB, NATS JetStream}
+\cvitem{Frontend}{Svelte 5, Fulcro/RAD, Reagent, React Native, Wails v2}
+\cvitem{Ops}{Linux, Slurm, Ansible, Docker, Prometheus metrics, AWS (SSM, Cognito)}
+\cvitem{Payments}{Adyen, Cielo, Rede, Getnet, Pagar.me, Mercado Pago; anti-fraud: ClearSale, Konduto, Unico; e-commerce: VTEX, Loja Integrada; Pix}
+
+\section{Professional Experience}
+
+\cventry{Jul 2026 -- Nov 2026 (CTNI contract)}{Ping Hai --- Private AI Platform}{Co-founder \& Software Architect (two-person engineering team)}{client: CTNI}{}{%
+A private LLM platform contracted by CTNI (Centro de Tecnologia, Neg\'ocios e Inova\c{c}\~ao) and run in production, self-hosted (no third-party LLM API for client data). It is a corporate chat portal (Open WebUI fork) with SSO through Keycloak federating the client's LDAP, role-scoped RAG over internal documents, and a two-node GPU cluster serving models with vLLM under Slurm. Infrastructure (identity, Ansible, Slurm cluster) was led by my partner. My share: the RAG backend, co-owned inference serving (vLLM upgrades, model placement, rollback) and production incident response.
+\begin{itemize}
+    \item \textbf{Production incident (vLLM 0.30):} after an upgrade, a 120B model stopped starting and five consecutive Slurm jobs were killed by the 30-minute start timeout. I traced it from the job logs to the new vLLM version, pinned 0.28 again (which got past the same stage in seconds) and raised the start budget from 30 to 45 min;
+    \item \textbf{Production incident (orphan-job sweep, Sep 2026):} a new sweep cancelled every Slurm job not yet registered as ready, so 12 cold starts were killed in a loop. I fixed it in two iterations, the second after a gap found live in a smoke test. A second root cause surfaced the same night: production RAG was answering \emph{without} grounding because a config flag never reached retrieval. I fixed it with a regression test and verified grounding in production;
+    \item \textbf{Serving design:} I wrote the ADR that places the chat model on a dedicated node and the small models on a shared one, to end eviction thrash between workloads (a config-only change; the effect was not measured under load);
+    \item \textbf{Privacy by architecture (team design):} PII is scrubbed with Presidio before embedding, RAG is owner-scoped and fails closed, and admins have no access to chat content.
+\end{itemize}
+Platform stack: Clojure, Babashka, vLLM, Slurm, Open WebUI, Keycloak/OIDC, Presidio, pgvector
+}
+
+\cventry{2018 -- 2025}{Moleque de Ideias}{Software Developer (Fullstack): intern 2018--19, junior 2019--21, mid-level 2021--25}{}{}{%
+A software house building payment, e-commerce, real-estate and catalog systems in Clojure/ClojureScript.
+\begin{itemize}
+    \item \textbf{Payment engine (Octopus Pay, the company's own product), 2020--2024:} backend developer on a multi-acquirer payment engine. I built or extended adapters for gateway, anti-fraud and e-commerce providers, including Adyen, Cielo, Rede, ClearSale, Konduto, Unico, Mercado Pago, VTEX and Loja Integrada, all behind a canonical EQL/Pathom model;
+    \item Delivered Pix end to end (provider adapter, public status/confirm/cancel routes, Adyen Pix certification in 2023) and the Cielo credit-card flow (authorize, capture, cancel, refund) through certification;
+    \item Migrated the Fulcro RAD admin and its resolvers to Pathom 3 (2022), as part of the team's Pathom 2$\to$3 migration. Built out the public API module (Reitit + Pedestal, Swagger/OpenAPI, JWT authentication interceptors with tests) and added circuit-breaker contingency tests;
+    \item Added about 90 test namespaces across adapters, anti-fraud analysis and API interceptors, including integration tests against a real Pedestal server with HTTP mocks. Built per-merchant data ingestion pipelines and a Polylith proof of concept;
+    \item Built Fulcro/RAD admin screens (charges, catalog) on Datomic. Earlier: VTEX marketplace integration for a B2B marketplace and a real-estate platform in ClojureScript/Fulcro + React Native.
+\end{itemize}
+}
+
+\section{Independent Projects}
+
+\cventry{Aug 2026 -- Present}{Agent Engineering Pipeline (``AI Factory'')}{Own tooling, private repositories (since Aug 2026; orchestrator in its own repository since Nov 2026), used daily}{}{}{%
+\begin{itemize}
+    \item \textbf{LLM gateway (Go, \texttt{small-router}):} one OpenAI-compatible endpoint in front of self-hosted GPU endpoints, serverless providers and the Claude API, used by my agent tooling for routing and cost accounting: fallback chains, retry with backoff+jitter, per-provider circuit breaker, SSE streaming and tool calling, provider-key isolation, Prometheus \texttt{/metrics} and per-session cost tracking. 117 Go test files;
+    \item \textbf{Orchestrator (Clojure/Babashka, \texttt{swe-dispatcher}):} chained sprints of headless Claude Code runs, one task per isolated git worktree and branch. A fail-closed Red$\to$Green protocol applies: tests are written first and must fail, then the test files are locked, so the implementation phase must leave them unchanged. The gates also cover the linter and test suite, delivery to a review branch or pull request through a GitHub App for human approval, OTLP cost correlation per task, and automatic resume across model-quota windows. 46 task branches merged in its own repository (Nov--Dec 2026; about 110 across my repositories); its own suite has 90 test namespaces;
+    \item \textbf{Deterministic context for agents (Go, \texttt{context-graph-engine}):} standard library only, no LLM and no network. It indexes a repository into facts with file/line provenance and packs a stable-prefix context envelope per task type, so agents stop exploring blind. In one recorded A/B run (n=1; output completeness not yet established) tool calls fell from 184 to 5 and cost by 82\%.
+\end{itemize}
+}
+
+\cventry{Jun 2026 -- Present}{Rohana --- Multi-Tenant Conversational Agent Engine}{Independent project (Daelaam)}{}{}{%
+\begin{itemize}
+    \item Clojure engine for per-tenant WhatsApp/Telegram agents. Each capability (tenant $\to$ intent $\to$ guardrail $\to$ RAG $\to$ LLM $\to$ response) is a separate Pathom 3 resolver, and each tenant is a single \texttt{.edn} file (persona, schedule guardrails, RAG collection, channels);
+    \item Per-tenant vector index with the tenant id validated fail-closed on every search, a Presidio PII gate before LLM calls, and ``grounded'' set only when the answer cites a retrieved source. CI and deploy run on GitHub Actions.
+\end{itemize}
+}
+
+\cventry{2025 -- 2026}{Ark --- Event-Driven Trading Platform}{Independent project}{}{}{%
+\begin{itemize}
+    \item The risk engine is written as pure Clojure components: hard stops for drawdown, leverage, position size and stale data, verified with generative tests (test.check), with a bitemporal history in XTDB;
+    \item Re-architected the platform from Clojure/Polylith to a Go service on NATS JetStream. It ingests Bitget, OKX and Bybit data onto one event log and runs an order executor with kill-switch, journal and reconciliation in paper mode (235 Go test files);
+    \item Desktop terminal in Wails v2 + Svelte 5/TypeScript with real-time market streaming. CI runs Gitleaks, go vet and the test suites; released through v1.3.1.
+\end{itemize}
+}
+
+\section{Education}
+\cventry{2024 -- Present}{Bachelor's in Software Engineering}{Descomplica Faculdade Digital}{}{}{}
+\cventry{2015 -- 2018}{Bachelor's in Physics (incomplete)}{Universidade Federal Fluminense}{}{}{}
+
+\section{Languages}
+\cvitemwithcomment{Portuguese}{Native}{}
+\cvitemwithcomment{English}{Advanced --- full professional proficiency}{}
+\cvitemwithcomment{Spanish, German}{Basic}{}
+
+\end{document}

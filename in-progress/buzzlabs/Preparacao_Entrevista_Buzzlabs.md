@@ -254,6 +254,73 @@ A curva de Kafka está em operações de cluster: configuração de brokers, rep
 
 ---
 
+### JARGÕES → EVIDÊNCIA NO SEU CÓDIGO
+
+*O Marcelo descreveu o cliente como "arquitetura de microsserviços, transações
+distribuídas com mensageria (Kafka/MQ)". Você implementou os padrões no Ark — sem
+os nomes de mercado. Esta tabela serve para reconhecer o jargão na hora e
+responder ancorado em artefato concreto, não em "domino os conceitos".*
+
+**Como usar na call:** quando o entrevistador usar um termo da coluna esquerda,
+não responda no abstrato — nomeie o termo, cite onde está no seu código e o que
+ele faz. Isso é o que separa "conheço os padrões" (vago) de "implementei" (forte).
+
+#### Consumo de stream (Redis Streams — `ark-engine`, Clojure)
+
+| Jargão | Evidência | O que você fez |
+|---|---|---|
+| **Consumer Group** | `components/ingestor/src/.../ingestor/core.clj` — `xgroup CREATE` + `group-name "ark-ingestor-group"` | Agrupou consumidores sob um nome para dividir a leitura |
+| **Consumer / Worker** | `consumer-name (str "worker-" (UUID/randomUUID))` + `xreadgroup GROUP ... >` | Cada worker tem identidade própria e lê só o que é dele |
+| **Offset / checkpoint (ack)** | `car/xack stream-key group-name id` **após** processar | Marcou a mensagem como processada |
+| **At-least-once** | O `xack` só ocorre depois do processamento; PEL do Redis segura até o ack | Se o worker morre antes do ack, a mensagem é reentregue |
+| **Pending Entries / redelivery** | O PEL mantém a mensagem não-ackada; é o que garante reprocessamento | Retomada em falha pelo próprio broker |
+| **Backpressure** | `XREADGROUP BLOCK 2000 COUNT 10` | Limitou trabalho por rodada; bloqueou em vez de girar em vazio |
+
+#### Falhas e resiliência (Redis Streams — `ark-engine`, Clojure)
+
+| Jargão | Evidência | O que você fez |
+|---|---|---|
+| **Dead Letter Queue (DLQ)** | `dlq-key "market-events-dlq"` + `send-to-dlq!` | Moveu o evento irrecuperável para stream separado com `original-id` + `reason` |
+| **Poison message** | `send-to-dlq! ... :malformed-json` / `:schema-violation` | Isolou a mensagem que trava o pipeline em vez de retentar para sempre |
+| **Schema validation / contract** | `Malli Validator` (README) + `domain/coerce-*` + `:schema-violation` | Validou o payload antes de persistir; dado ruim não entra na base |
+| **Panic recovery / supervised restart** | `ark-streams`: `safeGo` (panic recovery + auto-restart com backoff) | Isolou falha de um worker sem derrubar o processo |
+
+#### Dinâmica da estratégia (`ark-streams`, Go + NATS JetStream)
+
+| Jargão | Evidência | O que você fez |
+|---|---|---|
+| **Idempotência** | **`SignalID dedup`** — check da cadeia de 8 do `RiskGuard` | Evitou executar o mesmo sinal duas vezes |
+| **Exactly-once (efeito)** | `EXEC_STATE` KV (signal dedup) + `SignalID` determinístico | Trocou "exactly-once do broker" por idempotência de negócio — o que a indústria **recomenda** |
+| **Replay** | `base-backtest` com **NATS replay** + `backtester` sobre eventos | Reexecutou a história pelo mesmo caminho de produção |
+| **Event chaining / snapshot imutável** | `AnalyzedEvent` imutável (FractalEngine → NATS → FSM) | Quebrou estado compartilhado com snapshot imutável |
+| **Determinismo / pureza** | FSM determinístico dado o `AnalyzedEvent` | Backtest e produção produzem a mesma decisão |
+| **Streams/KV como fonte da verdade** | `internal/streams/streams.go` (topologia única) + KV `MARKET_STATE` | Topologia declarada uma vez; estado em KV versionado |
+
+#### O que isso muda no seu discurso
+
+- **Não diga "domino os padrões" — diga "implementei".** `consumer group`,
+  `xack`, `DLQ`, `SignalID dedup`, `replay`, `at-least-once` estão **literalmente
+  no código**. Na call você pode abrir o arquivo.
+- **Resposta de sênior para "como você faz exactly-once?"**: "Não dependo de
+  transação no broker — garanto **idempotência no consumer** com dedup de
+  `SignalID` e escrita em estado imutável. Kafka só muda o transporte."
+- **Se o cliente usa Datomic + DynamoDB**: o equivalente a *outbox* é gravar o
+  fato e derivar a publicação — exatamente o que o `ingestor` faz com `XTDB` +
+  `DLQ`.
+
+#### Gap real — dois itens concretos (não "os padrões")
+
+1. **Transações do Kafka** — `transactional producer`, `read-process-write`
+   atômico, `isolation.level=read_committed`. Você resolveu idempotência **por
+   fora** do broker, não por transação dele. Conhece o conceito, não a operação.
+2. **Operação de cluster** — brokers, replicação, tuning, monitoramento de lag.
+   (Já coberto na resposta de Kafka acima.)
+
+*Ou seja: o gap é de transporte e operação, não de padrão. Isso é uma frase
+fortíssima e verdadeira.*
+
+---
+
 ## PARTE 5: PERGUNTAS COMPORTAMENTAIS (FORMATO STAR)
 
 *Situação → Tarefa → Ação → Resultado*
