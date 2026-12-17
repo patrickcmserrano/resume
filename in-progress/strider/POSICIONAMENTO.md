@@ -7,7 +7,7 @@ Rascunho 2026-12-14. Fonte da vaga: texto lido em 2026-12-14. Tags: [M] medido, 
 |---|---|---|
 | 6+ anos de desenvolvimento | Clojure no Moleque 2020-01..2024-11 [H]; total declarado 7 anos [P] | Soma de anos não reconciliada; perfil Strider mostra "0 years" até preencher experiências. |
 | Stack mainstream forte | Clojure 6 anos [P], Go desde 2026-02-18 [H], TS ~1 ano [P] | Clojure/Go não são "mainstream" e TS tem ~1 ano: risco de filtro. |
-| Claude/agentes no dia a dia | Chat Claude desde 2025-03 (export claude.ai) [H]; trailers Claude no git desde 2026-03-04 [H]; Claude Code local desde 2026-11-12 [H] | Agentes < 1 ano; "diário desde 2025" NÃO é sustentado. |
+| Claude/agentes no dia a dia | Chat Claude desde 2025-03 (export claude.ai) [H]; trailers Claude no git desde 2026-03-04 [H]; Claude Code local desde 2026-03-04 [H, data informada por Patrick 2026-12-16] | Agentes < 1 ano; "diário desde 2025" NÃO é sustentado. |
 | Dono de sistema do design à operação | small-router (2026-08), swe-dispatcher (2026-11), ark-streams executor com shadow mode e Gate 4, TechSentry rodando 3x/dia por timer systemd [L] | Sem usuários externos nem SLA; ark-streams não comprovado em produção real. |
 | Depurar incidentes de produção | Git: 13d69d20 (watchdog OWUI, 502 >1h), a49a55d0+31c3a3e (27 loops órfãos, load 17,6->0,82), f62c94dc (relay wg2), postmortem a8ad31f [H] | Logs/métricas/traces como ferramenta não medidos; dev-machine é majoritariamente do Ian (1790:435): dizer "co-construí e operei". |
 | Quebrar problema em tarefas para agentes, com critério de aceitação | SPECs do swe-dispatcher com arquivos permitidos/proibidos fail-closed, ex.: `docs/plans/lar-fontes.md` LAR01..03 [L] | Sem contagem de tarefas/MRs entregues (passo 1 do handoff). |
