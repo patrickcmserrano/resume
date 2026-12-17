@@ -28,11 +28,10 @@ EN = ROOT / "_base" / "Patrick_Serrano_CV_EN_2026.tex"
 # (evitar falsos positivos por substring, ex.: "Ark" dentro de "Marketplace").
 CANON = [
     # (slug, rótulo, substrings que identificam a entrada em cada título)
-    ("neotek", "NeoTek / AI Factory", ["NeoTek", "AI Factory"]),
+    ("pinghai", "Ping Hai", ["Ping Hai"]),
     ("rohana", "Rohana / Daelaam", ["Rohana", "Daelaam"]),
-    ("ark", "Ark", ["Ark Streams", "Ark Engine", "— Ark", "(Ark)"]),
-    ("octopus", "Octopus Pay", ["Octopus Pay"]),
-    ("zougue", "Zougue / MPMS", ["Zougue", "MPMS"]),
+    ("ark", "Ark", ["Ark Streams", "Ark Engine", "— Ark", "(Ark)", "Ark ---", "Ark —"]),
+    ("moleque", "Moleque de Ideias (Octopus Pay, Zougue)", ["Moleque"]),
 ]
 
 

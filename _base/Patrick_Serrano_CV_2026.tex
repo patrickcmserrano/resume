@@ -3,13 +3,13 @@
 \moderncvstyle{classic}
 \moderncvcolor{blue}
 
-\usepackage[scale=0.82]{geometry}
+\usepackage[scale=0.84]{geometry}
 \setlength{\hintscolumnwidth}{1.8cm}
 \usepackage{setspace}
-\setstretch{0.78}
+\setstretch{0.8}
 
 \name{Patrick Serrano}{}
-\title{Engenheiro de Software Sênior (Backend · Infraestrutura de IA)}
+\title{Engenheiro de Software (Backend $\cdot$ Infraestrutura de IA $\cdot$ Agentes LLM)}
 \email{patrickcmserrano@gmail.com}
 \social[linkedin]{patrickcmserrano}
 \social[github]{patrickcmserrano}
@@ -18,105 +18,67 @@
 \makecvtitle
 
 \section{Resumo}
-Interrompi o curso de Física na UFF para me tornar desenvolvedor --- não por acidente, mas porque reconheci que construir sistemas com rigor era o que queria fazer de verdade. Passei os últimos 7 anos construindo um motor de pagamentos multi-adquirente do zero --- da modelagem de dados à integração com 25+ gateways financeiros --- sistemas críticos em produção onde disponibilidade, resiliência e rastreabilidade não são opcionais. Mais recentemente venho construindo infraestrutura de IA corporativa: roteamento e serving sob demanda de LLMs (Go, Clojure, Slurm, vLLM), pipelines de agentes e RAG ancorado com governança e auditoria. Também desenvolvo em Go minha própria plataforma de gestão de patrimônio, o que me fez querer trabalhar em produto onde as decisões de arquitetura têm consequências que você acompanha no dia seguinte. Trabalho melhor em times onde código é discutido antes de ser entregue: testes como documentação executável, code reviews como design colaborativo, abstrações que emergem do problema em vez de preceder ele.
+Engenheiro de software desde 2018, em Niter\'oi (RJ), trabalhando remoto. Quase sete anos em uma software house construindo sistemas em Clojure/ClojureScript, a maior parte em um motor de pagamentos com adaptadores para provedores externos de gateway, antifraude e e-commerce. Desde jul/2026, em uma empresa de duas pessoas (meu sócio construiu a maior parte da base de infraestrutura), trabalhei em infraestrutura privada de IA que rodou em produção para um cliente corporativo (CTNI) até o fim do contrato em nov/2026: o backend de RAG com escopo por permissão e o serving de modelos em GPU sob Slurm, mais os incidentes de produção que vieram junto. Uso o Claude desde mar/2025 (chat) e o Claude Code e agentes no trabalho diário de engenharia desde o início de 2026; desde meados de 2026 construo o arcabouço em volta dele: um pipeline de orquestração headless (abaixo) em que cada tarefa passa por testes travados e linters, e um humano aprova cada merge. Trato código gerado por IA como não confiável até que um teste, uma checagem de tipos ou um linter o sustente, registro decisões em ADRs e depuro produção a partir de logs e evidências.
 
 \section{Habilidades}
-\cvitem{Ecossistema Clojure}{Pathom 3, Datomic (Datalog), Clara Rules, Malli, Reitit, Pedestal, Onyx, Fulcro RAD, Reagent, shadow-cljs}
-\cvitem{Linguagens}{Go, Clojure, ClojureScript, TypeScript, Python, SQL}
-\cvitem{Frontend}{Svelte 5, React, Fulcro, Reagent, React Native, Wails v2 (Desktop), Tailwind CSS}
-\cvitem{Banco de Dados}{PostgreSQL, Datomic, Qdrant, Datahike, Redis}
-\cvitem{IA / LLM}{Orquestração de LLM (routing, fallback, circuit breaker), serving sob demanda (vLLM/Slurm, tensor-parallel, NVFP4), RAG híbrida (dense + BM25 + RRF), cross-encoder rerank, Claude API, Ollama, NVIDIA NIM (Llama 3.3 70B)}
-\cvitem{Mensageria}{NATS JetStream, Onyx, AWS SQS}
-\cvitem{Arquitetura}{Fullstack, Microservices, Event-Driven, CQRS, Clean Architecture, Polylith, ETL Pipelines}
-\cvitem{Integrações}{Gateways: Adyen, Cielo, eRede, Pagar.me, Mercado Pago, Getnet, Tuna, Unico; Antifraude: ClearSale, Konduto; E-commerce: VTEX, Loja Integrada}
-\cvitem{Infra / DevOps}{AWS (SQS, Lambda, ECS, SSM), FreeBSD (jails VNET, ZFS, pf), Slurm, WireGuard, OpenTofu/Terraform, Ansible, Docker, Pulumi, CI/CD, GitHub Actions, Prometheus}
+\cvitem{Agentes de IA}{Claude Code (diário; interativo e headless \texttt{claude -p}), orquestração multiagente, isolamento por git worktree, test-first com testes travados, gates fail-closed, aprovação humana antes do merge, telemetria de custo via OTLP}
+\cvitem{Verificação}{clojure.test, test.check (generativo), Go testing, E2E contra servidores reais, clj-kondo, go vet, type-check Svelte/TS, Gitleaks, CI no GitHub Actions}
+\cvitem{Infra de LLM}{Roteamento OpenAI-compatível (cadeias de fallback, retry com backoff+jitter, circuit breaker), vLLM sob Slurm, RAG, remoção de PII com Presidio, Claude API (roteamento de tarefas pelo meu gateway e orquestrador)}
+\cvitem{Linguagens}{Clojure, ClojureScript, Go, TypeScript (front-ends Svelte), SQL, Python (scripting)}
+\cvitem{Backend / dados}{Pathom 3 (EQL), Datomic (Datalog), Reitit, Pedestal, Malli, PostgreSQL, Qdrant, XTDB, NATS JetStream}
+\cvitem{Frontend}{Svelte 5, Fulcro/RAD, Reagent, React Native, Wails v2}
+\cvitem{Operação}{Linux, Slurm, Docker, métricas Prometheus, AWS (SSM, Cognito)}
+\cvitem{Pagamentos}{Adyen, Cielo, Rede, Getnet, Pagar.me, Mercado Pago; antifraude: ClearSale, Konduto, Unico; e-commerce: VTEX, Loja Integrada; Pix}
 
 \section{Experiência Profissional}
 
-\cventry{Jul 2026 -- Atual}{Plataforma de IA Corporativa e Fábrica de Agentes (NeoTek / AI Factory)}{Parceria técnica $\cdot$ cliente do setor de inovação}{}{}{%
-Infraestrutura de engenharia assistida por agentes em parceria com Ian Fernandez (NeoTek MaaS Industries): um control loop que une contexto, roteamento de modelos e execução, com agentes em workspaces isolados e auditáveis. Sustenta em produção um portal corporativo de chat com LLM (RAG, SSO e isolamento por usuário) entregue a um cliente do setor de inovação.
+\cventry{Jul 2026 -- Atual}{Ping Hai --- Plataforma Privada de IA}{Cofundador e Engenheiro de Software (time de engenharia de duas pessoas)}{cliente: CTNI}{}{%
+Plataforma privada de LLM contratada pela CTNI e operada em produção até o fim do contrato, em nov/2026; a parceria continua, sem clientes ativos no momento. Auto-hospedada, sem API de LLM de terceiros para dados do cliente: portal corporativo de chat (fork do Open WebUI) com RAG por papel sobre Qdrant e um cluster de GPU de dois nós servindo modelos com vLLM sob Slurm. Meu sócio liderou a infraestrutura; minha parte: o backend de RAG, o serving de inferência em coautoria (alocação de modelos, correções do sweeper, rollback) e a resposta a incidentes de produção.
 \begin{itemize}
-    \item \textbf{Router de inferência multi-provider (Go):} endpoint único OpenAI-compatível sobre múltiplos modelos (frota própria em GPU + serverless/Fireworks), com políticas de roteamento declarativas, cadeias de fallback, retry com backoff+jitter e circuit breaker por provider --- testado ao vivo contra a API real;
-    \item \textbf{Serving de LLM em GPU sob demanda (Clojure + Slurm + vLLM):} catálogo que só publica o modelo que respondeu a um request real; upgrade vLLM 0.26$\to$0.28 cortou o TTFT de 0,43\,s para 0,02\,s ($-95\%$); roteamento tensor-parallel de 2 nós em DGX Spark (NVFP4, NCCL/RoCE) e placement fixo por nó (ADR-0037) para eliminar thrash de eviction;
-    \item \textbf{Pipeline agêntico observe/plan/act/verify (Clojure):} orquestrador multi-role (planner $\to$ implementer $\to$ tests $\to$ reviewer $\to$ gate), camada declarativa de roles e workspace policy com audit hook --- 815 testes / 3104 assertions verdes;
-    \item \textbf{Segurança e conformidade comprovadas por E2E:} trilha de auditoria imutável (hash encadeado SHA-256, endpoint de verificação de integridade), stop chain fail-closed, egress allowlist e redação de PII (Presidio + OpenMed) --- com vídeos de evidência e RBAC validado ponta a ponta;
-    \item \textbf{Infra como código:} OpenTofu + Ansible em FreeBSD com jails VNET, rede WireGuard (relay público por peer, VPN overlay para o cluster Slurm) e pf deny-by-default; provisioning reprodutível e deploy verificável;
-    \item \textbf{Observabilidade e custo:} telemetria de custo do parque de computação (coletor de potência via nvidia-smi + GPU-hours via Slurm $\to$ agregador), metrics Prometheus e dashboard de operações embarcado; \textbf{context-graph-engine} (Go) indexa repositórios deterministicamente para alimentar os agentes com o contexto relevante.
+    \item \textbf{Backend de RAG (em coautoria com meu sócio), sobre Qdrant:} \texttt{/rag/query} com controle por papel, grounding que recusa responder de memória quando a busca não retorna contexto, e os testes de integração por trás de ambos. Corrigi um bug de produção em que uma flag de configuração nunca chegava à busca, com teste de regressão;
+    \item \textbf{Serving de inferência sob Slurm:} catálogo de modelos e argumentos de lançamento do vLLM; três correções no sweeper de jobs órfãos (um despacho em andamento não é órfão, divergência de tipo no job-id), cada uma com testes unitários, e uma isenção no stall-sweeper para modelos de partida lenta (ADR-0032). Escrevi o ADR-0037, que coloca o modelo de chat em um nó dedicado e os modelos pequenos em um nó compartilhado para acabar com o thrash de eviction (somente configuração; não medido sob carga);
+    \item \textbf{Incidente de produção (vLLM 0.30):} após um upgrade, um modelo de 120B parou de subir e cinco jobs Slurm foram mortos pelo timeout de partida de 30 minutos. Comparei os jobs com falha a uma execução saudável na 0.28, fixei a 0.28 de novo e subi o orçamento de partida para 45 min;
+    \item \textbf{Gateway e custo:} correções no proxy de inferência OpenAI-compatível (embeddings no upload do RAG, corpos de áudio como bytes, keepalive SSE), cada uma com testes, e um endpoint de fatos de custo por mês para o dashboard de operação;
+    \item \textbf{Ferramentas próprias (``AI Factory''), repositórios privados, uso diário; sou o autor principal:} \texttt{small-router}, gateway de LLM em Go (OpenAI-compatível, cadeias de fallback, retry com backoff+jitter, circuit breaker por provider, custo por sessão); \texttt{swe-dispatcher}, orquestrador Clojure/Babashka que executa uma especificação escrita (arquivos permitidos, um teste falhando primeiro, depois a implementação) como tarefa headless de agente em um git worktree próprio, com testes existentes travados em somente leitura, gates fail-closed, auditoria opcional por um segundo modelo e entrega em uma branch de revisão para um humano (46 branches de tarefa mergeadas, nov--dez/2026); e \texttt{context-graph-engine}, indexador determinístico em Go (sem LLM) que empacota o subgrafo de código de uma tarefa como contexto para um agente.
 \end{itemize}
-Tecnologias: Go, Clojure, ClojureScript, FreeBSD, Slurm, vLLM, WireGuard, OpenTofu, Ansible, Open WebUI, Keycloak/LDAP (OIDC), Qdrant, Prometheus, Docker, GraalVM
+Stack: Clojure, Babashka, Go, Claude Code, vLLM, Slurm, Qdrant, Open WebUI
 }
 
-\cventry{2025 -- 2026}{Plataforma de Trading Algorítmico (Ark)}{Projeto Independente}{}{}{%
-Plataforma proprietária de trading orientada a eventos, cobrindo pesquisa, dados de mercado ao vivo, estratégia e execução de ordens --- construída sobre uma fundação Clojure/Polylith (engine de risco bitemporal) e depois reimplementada em Go, com disponibilidade, resiliência e rastreabilidade como cidadãos de primeira classe.
+\cventry{Out 2018 -- Jul 2025}{Moleque de Ideias}{Desenvolvedor de Software (Fullstack)}{}{}{%
+Software house que constrói sistemas de pagamento, e-commerce, imobiliário e catálogo em Clojure/ClojureScript. Estagiário em frontend (ClojureScript, dashboard de gateway de pagamento), depois júnior, em frontend e backend (2019--2021), depois pleno com ênfase crescente em backend (2021--2025).
 \begin{itemize}
-    \item \textbf{Engine de risco como código (``constituição''):} hard stops em BigDecimal para drawdown, alavancagem, tamanho de posição e staleness de dados, em componentes puros verificados por testes generativos (test.check) --- histórico bitemporal persistido em XTDB para reconstrução exata de estado (time-travel);
-    \item \textbf{Re-arquitetura Clojure $\to$ Go:} migração de um sistema Clojure/Polylith (XTDB + Redis Streams) para um binário Go único sobre NATS JetStream, preservando os mesmos princípios event-driven e de log imutável, removendo o footprint de JVM e broker;
-    \item \textbf{Pipeline multi-exchange:} Bitget, OKX e Bybit (+ macro do Yahoo Finance) normalizados em um único log de eventos NATS JetStream --- backtest e paper trading executam sobre os mesmos eventos por propriedade estrutural;
-    \item \textbf{Performance Medida:} migração de transporte HTTP para IPC nativo cortou a latência de streaming em $\sim$100$\times$ ($\sim$100--200\,$\mu$s $\to$ $\sim$1\,$\mu$s) e o uso de memória do desktop em 70--78\%; benchmark do pipeline de indicadores: $\sim$66\,$\mu$s / 100 candles (escala linear até 0,7\,ms em 1000);
-    \item \textbf{Execução de Ordens na Bitget:} adaptador REST assinado (place/close, SL/TP, alavancagem e margin-mode) atrás de um RiskGuard com kill-switch e reconciliação, rodando em modo shadow/paper gated por critérios de validação pré-registrados;
-    \item \textbf{Terminal Desktop:} Wails v2 + Svelte 5 com ponte IPC Go$\leftrightarrow$frontend, streaming em tempo real de mercado, agressão e liquidações, e layouts multi-símbolo/multi-monitor --- release v1.2.1 com CI (Gitleaks, build/test Go, build do frontend).
+    \item \textbf{Motor de pagamentos (Octopus Pay, produto próprio da empresa), fev/2022--nov/2024:} desenvolvedor backend de um motor de pagamentos multi-adquirente. Construí ou estendi adaptadores para provedores de gateway, antifraude e e-commerce, incluindo Adyen, Cielo, Rede, Konduto, Unico e Mercado Pago, todos atrás de um modelo canônico EQL/Pathom;
+    \item Entreguei Pix de ponta a ponta (adaptador do provedor, rotas públicas de status/confirmação/cancelamento, certificação Adyen Pix em 2023) e o fluxo de cartão de crédito da Cielo (autorização, captura, cancelamento, estorno) até a certificação;
+    \item Migrei o admin Fulcro RAD e seus resolvers para Pathom 3 (2022) dentro da migração Pathom 2$\to$3 do time, construí o módulo de API pública (Reitit + Pedestal, OpenAPI, interceptors JWT) e adicionei cerca de 90 namespaces de teste, incluindo testes de integração contra um servidor Pedestal real e testes de contingência de circuit breaker;
+    \item \textbf{Sistema de marketplace (Zougue MPMS), jan/2020--fev/2022:} como júnior, implementei funcionalidades de um sistema de gestão de marketplace em Clojure/ClojureScript sobre Datomic e Fulcro RAD (catálogo, SKU e estoque, importação de planilhas com validação Malli, integração com marketplace VTEX, rotas de API pública em Pedestal);
+    \item \textbf{Inteligência de pagamentos (UBLE), jan--nov/2024:} em um produto de recuperação de pagamentos para e-commerce construído sobre o Octopus Pay, construí apps de relatório em Clojure/Oz (com login Cognito) e pipelines de dados para VTEX, Loja Integrada e retornos de adquirentes e antifraude.
 \end{itemize}
-Tecnologias: Go, Clojure, ClojureScript, Polylith, XTDB, NATS JetStream, Redis Streams, Wails v2, Svelte 5, Malli, Prometheus, Docker
 }
 
-\cventry{Jun 2026 -- Atual}{Engine Multi-Tenant de Agentes IA (Rohana / Daelaam)}{Projeto Independente}{}{}{%
-Engine conversacional em Clojure para agentes de IA por tenant, com RAG ancorado nos documentos do próprio negócio, guardrails de horário e isolamento físico LGPD-by-design. Canais WhatsApp e Telegram; pipeline completo validado ponta a ponta (webhook $\to$ barramento $\to$ grafo Pathom $\to$ resposta).
+\section{Projetos Independentes}
+
+\cventry{Jun 2026 -- Atual}{Rohana --- Motor de Agentes Conversacionais Multi-Tenant}{Projeto independente}{}{}{%
 \begin{itemize}
-    \item \textbf{Pathom 3 como orquestrador:} cada capability do agente (tenant → intent → guardrail → rag → llm → response) é um resolver independente, com grafo resolvendo apenas o necessário por mensagem;
-    \item \textbf{Isolamento multi-tenant físico:} índice vetorial dedicado por tenant (TurboVec in-process via libpython-clj; Qdrant como provider alternativo), com o tenant-id carimbado pelo store e validado fail-closed em toda busca --- zero vazamento entre clientes (LGPD por construção);
-    \item \textbf{Gate de privacidade fail-closed:} toda chamada ao LLM passa por scrub do Presidio (analyzer pt-BR + anonymizer); a ingestão sanitiza antes do embedding e qualquer componente indisponível recusa a operação em vez de vazar;
-    \item \textbf{Barramento e grounding:} migração do barramento de eventos de NATS JetStream para um media driver Aeron embutido (IPC); o grounding só é marcado como verdadeiro quando a resposta cita uma fonte real recuperada --- não quando apenas evita a frase de recusa;
-    \item \textbf{Zero-code onboarding:} cada tenant é um \texttt{.edn} com persona, guardrails de horário, collection RAG e canais ativos --- deploy automático para VPS via GitHub Actions;
-    \item \textbf{Probe de leads OSM:} scraper OpenStreetMap → qualificação por 5 sinais → alerta Telegram; 88 PMEs validadas em Niterói a zero custo de API.
+    \item Motor em Clojure para agentes de WhatsApp/Telegram por tenant. Cada capacidade (tenant $\to$ intenção $\to$ guardrail $\to$ RAG $\to$ LLM $\to$ resposta) é um resolver Pathom 3 separado, e cada tenant é um único arquivo \texttt{.edn} (persona, guardrails de horário, coleção de RAG, canais);
+    \item Índice vetorial por tenant com o id do tenant validado fail-closed em toda busca, um gate de PII com Presidio antes das chamadas ao LLM, e ``grounded'' marcado apenas quando a resposta cita uma fonte recuperada. CI e deploy no GitHub Actions.
 \end{itemize}
-Tecnologias: Clojure, Pathom 3, Aeron, TurboVec, Qdrant, NATS JetStream, Presidio, FastAPI, Claude API, NVIDIA NIM, Ollama, Datahike, Telegram Bot API
 }
 
-\cventry{2022 -- Jul 2025}{Motor de Pagamentos Multi-adquirente (Octopus Pay)}{Consultoria em Software}{}{}{%
-Plataforma de alta disponibilidade para orquestração de pagamentos com 25+ integrações ativas, processando milhões de eventos financeiros mensais.
-\begin{itemize}%
-    \item Design e implementação de 25+ adaptadores para gateways (Adyen, Cielo, eRede, Pagar.me, Mercado Pago, Getnet, Tuna, Unico), plataformas (VTEX, Loja Integrada) e antifraude (ClearSale, Konduto) via modelo canônico EQL/Pathom;
-    \item Desenvolvimento de motor ETL (\textbf{Summon}) para ingestão e processamento de eventos financeiros com garantias de entrega e padrões de circuit breaker via Onyx;
-    \item Liderança da migração Pathom 2 $\rightarrow$ Pathom 3 e derivação de atributos calculados em tempo real com EQL, com disseminação via code reviews e pair programming;
-    \item Desenvolvimento de APIs REST com Reitit + Pedestal, validação Malli e Swagger/OpenAPI;
-    \item Suíte de testes abrangente: unitários de modelos e resolvers Pathom, integração com servidor Pedestal real (fixtures, mocks), contratos de API por rota --- disciplina de criar teste para cada bug corrigido;
-    \item Dashboards full-stack em ClojureScript + Fulcro RAD com integração Datomic/Datalog e alertas operacionais em tempo real;
-    \item Gestão de infraestrutura AWS via Pulumi (IaC) e pipelines de deploy automatizados.
-\end{itemize}
-Tecnologias: Clojure, ClojureScript, Datomic, Pathom 3, Clara Rules, Fulcro RAD, Reitit, Pedestal, Onyx, AWS, Pulumi
-}
-
-\cventry{2020 -- 2022}{Marketplace B2B \& White-label (Zougue MPMS)}{Consultoria em Software}{}{}{%
-Gestão de marketplace integrada com VTEX para sellers e operadores em larga escala.
-\begin{itemize}%
-    \item Endpoints de integração VTEX: simulação de carrinho, SKU, preço/estoque, notas fiscais, autorização de despacho;
-    \item Modelagem de esquemas Datomic multi-tenant com Pathom resolvers para queries multi-seller com atributos calculados em tempo real;
-    \item Regras Clara Rules para workflows de roteamento, faturamento e cálculo de price-tags;
-    \item Portal Marketplace white-label com autenticação magic link e analytics Metabase por cliente;
-    \item Portal administrativo em ClojureScript/Fulcro com filtros dinâmicos de workflow.
-\end{itemize}
-Tecnologias: Clojure, ClojureScript, Fulcro, Datomic, Pathom 3, Clara Rules, VTEX, Metabase
-}
-
-\cventry{2018 -- 2019}{Projetos Iniciais (Plataforma Imobiliária · Gateway de Pagamentos)}{Consultoria em Software}{}{}{%
+\cventry{Nov 2025 -- Atual}{Ark --- Plataforma de Trading Orientada a Eventos}{Projeto independente}{}{}{%
 \begin{itemize}
-    \item Desenvolvimento fullstack de aplicação mobile e web do zero em ClojureScript/Fulcro + React Native (plataforma imobiliária);
-    \item Desenvolvimento de front-end e integrações com sistemas financeiros em ClojureScript/Fulcro para gateway de pagamentos.
+    \item O motor de risco é escrito como componentes Clojure puros: hard stops de drawdown, alavancagem, tamanho de posição e dado desatualizado, verificados com testes generativos (test.check), com histórico bitemporal em XTDB;
+    \item Re-arquitetei a plataforma de Clojure/Polylith para um serviço Go sobre NATS JetStream. Ele ingere o fluxo de trades agressores (lado taker) de sete venues (Binance, Bitget, Bybit, Deribit, Gate, Hyperliquid, OKX) e liquidações de quatro (Binance, Bitget, Gate, OKX) em um único log de eventos, e roda um executor de ordens com kill-switch, journal e reconciliação em modo paper (235 arquivos de teste Go);
+    \item Terminal desktop em Wails v2 + Svelte 5/TypeScript com streaming de mercado em tempo real. O CI roda Gitleaks, go vet e as suítes de teste; lançado até a v1.3.1.
 \end{itemize}
-Tecnologias: ClojureScript, Fulcro, React Native, REST APIs
 }
 
 \section{Formação Acadêmica}
 \cventry{2024 -- Atual}{Bacharelado em Engenharia de Software}{Descomplica Faculdade Digital}{}{}{}
 \cventry{2015 -- 2018}{Bacharelado em Física (incompleto)}{Universidade Federal Fluminense}{}{}{}
 
-\section{Formação Complementar}
-\cvitem{Full Cycle 3.0}{Segurança \& Identidade: OAuth 2.0, OpenID Connect, Keycloak, JWT · Mensageria: EDA, Kafka · Arquitetura: Microsserviços, Hexagonal, Clean Architecture, DDD, SOLID · DevOps: Kubernetes, Terraform, Observabilidade, CI/CD}
-
 \section{Idiomas}
 \cvitemwithcomment{Português}{Nativo}{}
-\cvitemwithcomment{Inglês}{Avançado}{}
-\cvitemwithcomment{Alemão}{Básico}{}
-\cvitemwithcomment{Espanhol}{Básico}{}
+\cvitemwithcomment{Inglês}{Avançado --- fluência profissional plena}{}
+\cvitemwithcomment{Espanhol, Alemão}{Básico}{}
 
 \end{document}
